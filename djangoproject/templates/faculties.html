@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}คณะ{% endblock %}
+{% block content %}
+<h2>คณะ</h2>
+<table>
+  <tr><th>ID</th><th>ชื่อคณะ</th><th>รหัส</th></tr>
+  {% for f in faculties %}
+  <tr><td>{{ f.id }}</td><td>{{ f.name }}</td><td>{{ f.code }}</td></tr>
+  {% empty %}
+  <tr><td colspan="3">ไม่มีข้อมูล</td></tr>
+  {% endfor %}
+</table>
+<p>จัดการข้อมูลได้ที่ <a href="/admin/">Admin</a></p>
+{% endblock %}

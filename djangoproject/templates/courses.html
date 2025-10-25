@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}วิชา{% endblock %}
+{% block content %}
+<h2>วิชา</h2>
+<table>
+  <tr><th>ID</th><th>รหัส</th><th>ชื่อวิชา</th><th>หน่วยกิต</th><th>สาขา</th></tr>
+  {% for c in courses %}
+  <tr><td>{{ c.id }}</td><td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ c.units }}</td><td>{{ c.department.name }}</td></tr>
+  {% empty %}
+  <tr><td colspan="5">ไม่มีข้อมูล</td></tr>
+  {% endfor %}
+</table>
+<p>จัดการข้อมูลได้ที่ <a href="/admin/">Admin</a></p>
+{% endblock %}

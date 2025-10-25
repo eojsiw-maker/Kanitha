@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}นักศึกษา{% endblock %}
+{% block content %}
+<h2>นักศึกษา</h2>
+<table>
+  <tr><th>รหัสนักศึกษา</th><th>ชื่อ-สกุล</th><th>สาขา</th></tr>
+  {% for s in students %}
+  <tr><td>{{ s.student_id }}</td><td>{{ s.first_name }} {{ s.last_name }}</td><td>{% if s.department %}{{ s.department.name }}{% else %}-{% endif %}</td></tr>
+  {% empty %}
+  <tr><td colspan="3">ไม่มีข้อมูล</td></tr>
+  {% endfor %}
+</table>
+<p>จัดการข้อมูลได้ที่ <a href="/admin/">Admin</a></p>
+{% endblock %}

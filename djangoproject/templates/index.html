@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}หน้าแรก{% endblock %}
+
+{% block content %}
+<div style="display:flex; gap:24px;">
+  <section style="flex:2;">
+    <h1>ยินดีต้อนรับสู่ระบบลงทะเบียนออนไลน์</h1>
+    <p>ระบบนี้ใช้จัดการข้อมูลคณะ, สาขาวิชา, วิชา, นักศึกษา และการลงทะเบียนเรียน</p>
+
+    <h2>ประกาศล่าสุด</h2>
+    {% if db_error %}
+      <p>ข้อมูลประกาศยังไม่พร้อม (ฐานข้อมูลยังไม่ได้สร้าง)</p>
+    {% else %}
+      {% if announcements %}
+        <ul>
+        {% for a in announcements %}
+          <li><strong>{{ a.title }}</strong> — <small>{{ a.date }}</small><br>{{ a.body }}</li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p>ไม่มีประกาศ</p>
+      {% endif %}
+    {% endif %}
+
+    <h2>ข่าว/กิจกรรม</h2>
+    {% if db_error %}
+      <p>ข่าว/กิจกรรมยังไม่พร้อม (ฐานข้อมูลยังไม่ได้สร้าง)</p>
+    {% else %}
+      {% if news %}
+        <ul>
+        {% for n in news %}
+          <li><strong>{{ n.title }}</strong> — <small>{{ n.date }}</small><br>{{ n.summary }}</li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p>ไม่มีข่าว</p>
+      {% endif %}
+    {% endif %}
+  </section>
+
+  <aside style="flex:1;">
+    <div style="border:1px solid #ddd; padding:12px; margin-bottom:12px;">
+      <h3>ปฏิทินการศึกษา</h3>
+      {% if db_error %}
+        <p>ปฏิทินยังไม่พร้อม (ฐานข้อมูลยังไม่ได้สร้าง)</p>
+      {% else %}
+        {% if events %}
+          <ul>
+          {% for e in events %}
+            <li>{{ e.date }} — {{ e.title }}</li>
+          {% endfor %}
+          </ul>
+        {% else %}
+          <p>ไม่มีเหตุการณ์</p>
+        {% endif %}
+      {% endif %}
+    </div>
+
+    <div style="border:1px solid #ddd; padding:12px; margin-bottom:12px;">
+      <h3>เข้าสู่ระบบ / ลงทะเบียน</h3>
+      {% if request.user.is_authenticated %}
+        <p>สวัสดี {{ request.user.get_full_name|default:request.user.username }}</p>
+        <p><a href="{% url 'core:register' %}">ลงทะเบียนวิชา</a></p>
+      {% else %}
+        <p><a href="{% url 'core:login' %}">เข้าสู่ระบบ</a></p>
+        <p><a href="{% url 'core:signup' %}">สมัครสมาชิก (นักศึกษา)</a></p>
+      {% endif %}
+    </div>
+
+    <div style="border:1px solid #ddd; padding:12px;">
+      <h3>ลิงก์ด่วน</h3>
+      <ul>
+        <li><a href="{% url 'core:faculties' %}">ดูรายชื่อคณะ</a></li>
+        <li><a href="{% url 'core:departments' %}">ดูสาขาวิชา</a></li>
+        <li><a href="{% url 'core:courses' %}">ดูวิชา</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<hr>
+
+<section>
+  <h2>ตัวอย่างคณะ</h2>
+  {% if db_error %}
+    <p>ข้อมูลคณะยังไม่พร้อม</p>
+  {% else %}
+    {% if faculties_sample %}
+      <ul>
+        {% for f in faculties_sample %}
+          <li>{{ f.name }} {% if f.code %}({{ f.code }}){% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>ไม่มีข้อมูลคณะ</p>
+    {% endif %}
+  {% endif %}
+
+  <h2>ตัวอย่างสาขาวิชา</h2>
+  {% if db_error %}
+    <p>ข้อมูลสาขาวิชายังไม่พร้อม</p>
+  {% else %}
+    {% if departments_sample %}
+      <ul>
+        {% for d in departments_sample %}
+          <li>{{ d.name }} {% if d.faculty %}(คณะ: {{ d.faculty.name }}){% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>ไม่มีข้อมูลสาขา</p>
+    {% endif %}
+  {% endif %}
+
+  <h2>ตัวอย่างวิชา</h2>
+  {% if db_error %}
+    <p>ข้อมูลวิชายังไม่พร้อม</p>
+  {% else %}
+    {% if courses_sample %}
+      <ul>
+        {% for c in courses_sample %}
+          <li>{{ c.code }} — {{ c.name }} ({{ c.units }} หน่วยกิต){% if c.department %} — สาขา: {{ c.department.name }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>ไม่มีข้อมูลวิชา</p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}
